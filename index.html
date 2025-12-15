@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide Identification Exam</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-200 min-h-screen flex items-center justify-center text-gray-900">
+
+<main class="w-full max-w-6xl bg-white border border-gray-300 rounded-2xl shadow-md p-6">
+
+  <!-- Counter -->
+  <p id="counter" class="text-sm text-gray-500 mb-4"></p>
+
+  <div class="grid gap-6 md:grid-cols-2">
+
+    <!-- Image -->
+    <div class="bg-gray-100 border border-gray-300 rounded-xl flex items-center justify-center p-2">
+      <img
+        id="slideImage"
+        class="w-full max-h-[420px] object-contain"
+        alt="slide"
+      />
+    </div>
+
+    <!-- Right Side -->
+    <div class="flex flex-col gap-4">
+      <h2 class="text-2xl font-semibold">
+        Identify the pathological diagnosis
+      </h2>
+
+      <textarea
+        id="answerInput"
+        rows="4"
+        placeholder="Write the diagnosis here..."
+        class="w-full p-3 text-lg rounded-xl bg-white border border-gray-300 resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500"
+      ></textarea>
+
+      <!-- Suggestion -->
+      <p id="suggestion" class="text-sm text-blue-600 min-h-[20px]"></p>
+
+      <!-- Result -->
+      <p id="result" class="text-sm min-h-[22px]"></p>
+
+      <div class="flex gap-3 mt-auto">
+        <button
+          id="checkBtn"
+          class="flex-1 py-2 bg-emerald-600 hover:bg-emerald-500 transition text-white rounded-xl font-medium"
+        >
+          Answer
+        </button>
+
+        <button
+          id="nextBtn"
+          class="flex-1 py-2 bg-gray-200 hover:bg-gray-300 transition rounded-xl font-medium"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+let questions = [];
+let currentIndex = 0;
+
+/* =====================
+   UTILS
+===================== */
+
+function normalize(text) {
+  return text
+    .toLowerCase()
+    .replace(/[\s\-()]/g, '')
+    .trim();
+}
+
+function extractKeywords(text) {
+  return text
+    .toLowerCase()
+    .replace(/[()]/g, '')
+    .split(/[\s\-]+/)
+    .filter(w => w.length >= 4);
+}
+
+function similarity(a, b) {
+  let matches = 0;
+  for (let ch of a) {
+    if (b.includes(ch)) matches++;
+  }
+  return matches / Math.max(a.length, b.length);
+}
+
+/* =====================
+   LOAD QUESTIONS
+===================== */
+
+fetch('questions.json')
+  .then(res => res.json())
+  .then(data => {
+    questions = shuffle([...data]); // clone to avoid mutation
+    loadQuestion();
+  });
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/* =====================
+   LOAD QUESTION
+===================== */
+
+function loadQuestion() {
+  const q = questions[currentIndex];
+
+  slideImage.src = q.src;
+  answerInput.value = '';
+  result.textContent = '';
+  suggestion.textContent = '';
+  counter.textContent = `Slide ${currentIndex + 1} / ${questions.length}`;
+}
+
+/* =====================
+   SUGGESTION ENGINE
+===================== */
+
+answerInput.addEventListener('input', () => {
+  const input = answerInput.value.toLowerCase();
+  suggestion.textContent = '';
+
+  if (input.length < 3) return;
+
+  const keywords = extractKeywords(questions[currentIndex].answer);
+
+  for (let word of keywords) {
+    if (word.includes(input) || similarity(input, word) >= 0.6) {
+      suggestion.textContent = `Suggestion: ${word}`;
+      break;
+    }
+  }
+});
+
+/* =====================
+   CHECK ANSWER
+===================== */
+
+checkBtn.onclick = () => {
+  const userRaw = answerInput.value;
+  if (!userRaw) return;
+
+  const user = normalize(userRaw);
+  const correct = normalize(questions[currentIndex].answer);
+
+  const score = similarity(user, correct);
+
+  if (user === correct || score >= 0.75) {
+    result.textContent = '✅ Correct — moving to next slide...';
+    result.className = 'text-green-600 text-sm';
+
+    setTimeout(nextQuestion, 600);
+  } else {
+    result.textContent = `❌ Wrong — ${questions[currentIndex].answer}`;
+    result.className = 'text-red-600 text-sm';
+  }
+};
+
+/* =====================
+   NAVIGATION
+===================== */
+
+function nextQuestion() {
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    loadQuestion();
+  } else {
+    result.textContent = '🏁 Exam finished — refresh to start again';
+    result.className = 'text-blue-600 text-sm';
+  }
+}
+
+nextBtn.onclick = nextQuestion;
+</script>
+
+</body>
+</html>

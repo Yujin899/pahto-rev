@@ -1,0 +1,52 @@
+[
+  { "id": 1, "src": "images/3.jpg", "answer": "Fatty infiltration of the heart" },
+  { "id": 2, "src": "images/4.jpg", "answer": "Serofibrinous pericarditis" },
+  { "id": 3, "src": "images/5.png", "answer": "Myocardial infarction with mural thrombi" },
+
+  { "id": 4, "src": "images/6.jpg", "answer": "Lobar pneumonia (grey hepatization)" },
+  { "id": 5, "src": "images/7.jpg", "answer": "Pulmonary embolism" },
+
+  { "id": 6, "src": "images/9.jpg", "answer": "Adenocarcinoma of the large intestine (exophytic fungating)" },
+  { "id": 7, "src": "images/8.jpg", "answer": "Adenocarcinoma of the large intestine (endophytic ulcerative)" },
+  { "id": 8, "src": "images/10.jpg", "answer": "Adenocarcinoma of the large intestine (endophytic stricture/stenosing)" },
+  { "id": 9, "src": "images/11.jpg", "answer": "Acute suppurative appendicitis" },
+
+  { "id": 10, "src": "images/12.png", "answer": "Multiple uterine leiomyomata" },
+  { "id": 11, "src": "images/14.jpg", "answer": "Fatty degeneration of uterine leiomyoma" },
+  { "id": 12, "src": "images/16.jpg", "answer": "Myxomatous degeneration of uterine leiomyoma" },
+
+  { "id": 13, "src": "images/17.png", "answer": "Osteoclastoma (giant cell tumor) of the fibula" },
+  { "id": 14, "src": "images/19.jpg", "answer": "Osteosarcoma of the fibula" },
+
+  { "id": 15, "src": "images/20.jpg", "answer": "Squamous cell papilloma of the skin" },
+  { "id": 16, "src": "images/23.jpg", "answer": "Squamous cell carcinoma of the scalp (malignant ulcer)" },
+  { "id": 17, "src": "images/25.jpg", "answer": "Squamous cell carcinoma of the scalp (nodular type)" },
+  { "id": 18, "src": "images/26.png", "answer": "Subcutaneous lipoma" },
+
+  { "id": 19, "src": "images/28.jpg", "answer": "Leprosy" },
+  { "id": 20, "src": "images/30.jpg", "answer": "Foreign body granuloma of the toe" },
+  { "id": 21, "src": "images/31.png", "answer": "Intracerebral hemorrhage" },
+  { "id": 22, "src": "images/32.png", "answer": "Chronic tuberculosis of the kidney" },
+  { "id": 23, "src": "images/34.jpg", "answer": "Thyroid adenoma with dystrophic calcification" },
+  { "id": 24, "src": "images/36.jpg", "answer": "Amyloidosis of the liver" },
+
+  { "id": 25, "src": "images/37.jpg", "answer": "Caseating tuberculous lymphadenitis" },
+  { "id": 26, "src": "images/39.jpg", "answer": "Amyloidosis of the spleen" },
+
+  { "id": 27, "src": "images/40.jpg", "answer": "Lobar pneumonia (grey hepatization)" },
+  { "id": 28, "src": "images/41.jpg", "answer": "Chronic venous congestion of the lung" },
+
+  { "id": 29, "src": "images/43.jpg", "answer": "Adenocarcinoma of the colon" },
+  { "id": 30, "src": "images/42.jpg", "answer": "Acute suppurative appendicitis" },
+
+  { "id": 31, "src": "images/45.jpg", "answer": "Chronic non specific dermatitis" },
+  { "id": 32, "src": "images/47.jpg", "answer": "Squamous cell papilloma of the skin" },
+  { "id": 33, "src": "images/48.jpg", "answer": "Basal cell carcinoma of the skin" },
+  { "id": 34, "src": "images/49.jpg", "answer": "Squamous cell carcinoma of the skin" },
+  { "id": 35, "src": "images/50.png", "answer": "Melanoma of the skin" },
+
+  { "id": 36, "src": "images/52.jpg", "answer": "Thyroid adenoma" },
+  { "id": 37, "src": "images/57.jpg", "answer": "Papillary transitional cell carcinoma" },
+  { "id": 38, "src": "images/58.jpg", "answer": "Cavernous hemangioma" },
+  { "id": 39, "src": "images/59.jpg", "answer": "Lipoma" }
+]
